@@ -1,0 +1,173 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif; /* Cleaned up fallback consistency */
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Added to vertically align logo and links */
+  background: #222;
+  color: white;
+  padding: 15px 30px;
+}
+
+nav .logo {
+  color: white;
+  font-size: 34px;
+  font-weight: bold; 
+  font-family: "Poppins", sans-serif;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.3s ease; /* Moved transition here so it scales back down smoothly too */
+}
+
+nav .logo span {
+  color: aqua;
+}
+
+nav .logo:hover {
+  transform: scale(1.05);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  cursor: pointer;
+}
+
+nav ul li:last-child a {
+  color: aqua;
+}
+
+nav ul li:nth-child(2) a {
+  color: aqua;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: underline;
+}
+
+/* HOME */
+.home {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f4f4f4;
+  padding: 20px; /* Prevents text hitting the edge on tiny screens */
+  text-align: center;
+}
+
+.home span {
+  color: #007bff;
+}
+
+/* SECTIONS */
+section {
+  padding: 50px 20px; /* Fluid horizontal padding */
+  text-align: center;
+}
+
+#about h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 15px;
+}
+
+/* PROJECTS */
+.project-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.project {
+  width: 300px;
+  max-width: 100%; /* Keeps card from breaking out of small screens */
+  height: 150px;
+  margin: 15px;
+  background: #007bff;
+  padding: 15px;
+  border-radius: 10px;
+  color: #f4f4f4;
+  text-align: left; /* Optional: Makes card content look cleaner */
+}
+
+/* CONTACT */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 300px; /* Makes it safe for devices under 300px wide */
+  margin: auto;
+}
+
+form input, textarea {
+  margin: 10px 0;
+  padding: 10px;
+}
+
+button {
+  background: #222;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  font-weight: bolder;
+  padding: 20px 0;
+  margin-top: 20px;
+  letter-spacing: 1px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column; /* Stacks logo on top of menu items */
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  nav ul {
+    padding: 0;
+  }
+
+  nav ul li {
+    margin: 0 10px; /* Changes left margin to even side margins for mobile spacing */
+  }
+
+  .project-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .project {
+    width: 90%; /* Let the cards stretch beautifully to fit mobile screen widths */
+    height: auto; /* Allow text to fit if it wraps on smaller displays */
+    min-height: 150px;
+  }
+  
+  .home h1 {
+    font-size: 2rem; /* Keeps giant headings from breaking layout rules on mobile */
+  }
+}
